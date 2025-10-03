@@ -1,0 +1,244 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    overflow: hidden;
+
+}
+#container{
+    font-size: 6px;
+    height: 40em;
+    width: 40em;
+    position: relative;
+}
+
+#sun{
+    height:10em;
+    width:10em;
+    top: 15em;
+    left: 15em;
+    z-index:2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgb(255, 128, 0);
+    position: absolute;
+    
+    animation: orbit 50s linear infinite;
+}
+#sun img{
+    height: 130%;
+    width: 130%;
+}
+
+#mercury,#venus,
+#earth,#mars,#moon,
+#jupiter,#satern,
+#urans,#naptune,#ploto{
+position: absolute;
+border-style: solid;
+z-index:2;
+border-color: white transparent transparent transparent;
+border-width: 0.1em 0.1em 0 0;
+border-radius: 50%;
+}
+#mercury::before,#venus::before,
+#earth::before,#moon::before,#mars::before,
+#jupiter::before,#satern::before,
+#urans::before,#naptune::before,#ploto::before{
+    content:'';
+    position: absolute;
+    border-radius: 50%;
+    /* border: 1px solid #000; */
+    animation: orbit 50s linear infinite;
+
+}
+#mercury::before{
+    top: 1.5em;
+    right: 0.5em;
+    width: 2em;
+    height: 2em;
+    background-size: cover;
+    background-image: url("mercury.png");
+
+}
+#venus::before{
+    top: 2em;
+    right:2em;
+    width: 2em;
+    height: 2em;
+    background-size: cover;
+    background-image: url(VENUS.png);
+}
+#earth::before{
+    top: 3em;
+    right: 0em;
+    width: 5em;
+    height: 5em;
+    background-size: cover;
+    background-image: url(earth.png);
+}
+#moon::before{
+    top: 6em;
+    right:2em;
+    width: 2em;
+    height: 2em;
+    background-size: cover;
+    background-image: url("https://purepng.com/public/uploads/medium/purepng.com-moonmoonastronomical-bodyfifth-largest-natural-satellitenatural-satellitemoon-light-1411527067371obkao.png");
+}
+#mars::before{
+    top: 5em;
+    right: 3em;
+    width: 3em;
+    height: 3em;
+    background-size: cover;
+    background-image: url(mars.png);
+}
+#jupiter::before{
+    top: 6em;
+    right: 3em;
+    width: 5em;
+    height: 5em;
+    background-size: cover;
+    background-image: url(jupiter.png);
+}
+#satern::before{
+    top: 7.5em;
+    right:5em;
+    width: 4.5em;
+    height: 4.5em;
+    background-size: cover;
+    background-image: url(seturn.png);
+}
+#urans::before{
+    top: 9em;
+    right: 6.5em;
+    width: 4em;
+    height: 4em;
+    background-size: cover;
+    background-image: url(urans.png);
+}
+#naptune::before{
+    top: 10em;
+    right: 8em;
+    width: 4em;
+    height: 4em;
+    background-size: cover;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/2/20/Neptune_cutout.png");
+}
+#ploto::before{
+    top: 11em;
+    right: 10em;
+    width: 4em;
+    height: 4em;
+    background-size: cover;
+    background-image: url("https://www.pngmart.com/files/22/Pluto-Planet-PNG-Pic.png");
+}
+/* ============== */
+#ploto{
+    height: 85em;
+    width: 85em;
+    top: -22em;
+    left:-22em;
+    animation: orbit 18s linear infinite;
+}
+
+#naptune{
+    height: 75em;
+    width: 75em;
+    top: -17em;
+    left:-17em;
+    animation: orbit 21s linear infinite;
+}
+#urans{
+    height: 65em;
+    width: 65em;
+    top: -12em;
+    left:-12em;
+    animation: orbit 15s linear infinite;
+}
+#satern{
+    height: 55em;
+    width: 55em;
+    top:-7em;
+    left:-7em;
+    animation: orbit 19s linear infinite;
+}
+#jupiter{
+    height: 45em;
+    width: 45em;
+    top: -2em;
+    left:-2em;
+    animation: orbit 50s linear infinite;
+}
+ 
+#mars{
+    height: 36em;
+    width: 36em;
+    top: 2em;
+    left:2.5em;
+    animation: orbit 80s linear infinite;
+}
+#moon{
+    height: 7em;
+    width: 7em;
+    top: 2em;
+    right: -1em;
+    animation: orbit 2.5s linear infinite;
+}
+
+#earth{
+    height:28em;
+    width:28em;
+    top:6em;
+    left:6em;
+    animation: orbit 36.5s linear infinite;
+}
+ 
+#venus{
+    height: 20em;
+    width: 20em;
+    top:10em;
+    left:10em;
+    animation: orbit 45s linear infinite;
+}
+ 
+#mercury{
+    height: 15em;
+    width: 15em;
+    top:12.5em;
+    left: 12.5em;
+    animation: orbit 67.5s linear infinite;
+}
+ 
+.star{
+    top: 0;
+    position: absolute;
+    background-color: #fff;
+    border-radius:50%;
+    z-index:1;
+    animation: star 10s linear infinite;
+}
+@keyframes star {
+    from{
+        height: 1px;
+        width: 1px;
+    }
+    to{
+        height: 2px;
+        width: 2px;
+    }
+}
+@keyframes orbit {
+    to{
+       transform: rotate(360deg);
+    }
+}
